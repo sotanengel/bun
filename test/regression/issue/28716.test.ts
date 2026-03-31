@@ -32,10 +32,10 @@ test("http2.connect with IP address and servername: '' connects successfully", a
   const [stdout, stderr, exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
 
   expect(stderr).not.toContain("UNABLE_TO_VERIFY_LEAF_SIGNATURE");
-  expect(exitCode).toBe(0);
   const origins = JSON.parse(stdout.trim());
   expect(origins).toBeArrayOfSize(1);
   expect(origins[0]).toStartWith("https://1.1.1.1");
+  expect(exitCode).toBe(0);
 });
 
 test("tls.connect with IP address and servername: '' connects successfully", async () => {
